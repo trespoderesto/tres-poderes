@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Três Poderes — O equilíbrio da notícia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A',
+            navyLight: '#163056',
+            gold: '#C4962A',
+            goldSoft: '#FBF5E6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F4F6F9; color: #1E293B; }
+    .pull-quote {
+      margin: 1.75rem 0;
+      padding: 1.25rem 1.5rem;
+      background-color: #FBF5E6;
+      border-left: 4px solid #C4962A;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: #0B1F3A;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Cabeçalho fixo (sem o Super Banner) -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm">
+    <!-- Barra superior azul-escura -->
+    <div class="bg-navy text-white text-xs sm:text-sm py-2">
+      <div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
+        <span id="current-date" class="font-medium"></span>
+        <div class="flex items-center gap-4">
+          <a href="https://api.whatsapp.com/send?text=Tr%C3%AAs%20Poderes%20-%20O%20equil%C3%ADbrio%20da%20not%C3%ADcia" target="_blank" rel="noopener" class="hover:text-gold transition" aria-label="WhatsApp" title="WhatsApp">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          </a>
+          <button type="button" onclick="copyShareLink('Link copiado! Cole no Instagram.')" class="hover:text-gold transition" aria-label="Instagram" title="Instagram">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </button>
+          <button type="button" onclick="copyShareLink('Link copiado! Cole no TikTok.')" class="hover:text-gold transition" aria-label="TikTok" title="TikTok">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </button>
+          <a href="https://twitter.com/intent/tweet?text=Tr%C3%AAs%20Poderes%20-%20O%20equil%C3%ADbrio%20da%20not%C3%ADcia" target="_blank" rel="noopener" class="hover:text-gold transition" aria-label="X" title="X">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logotipo e slogan -->
+    <div class="py-3 text-center px-4">
+      <a href="#" class="inline-flex items-center justify-center gap-2">
+        <span class="font-serif font-extrabold text-3xl sm:text-4xl tracking-tight text-navy">TRÊS PODERES</span>
+      </a>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+        <em class="text-gold font-semibold">O equilíbrio da notícia.</em>
+        <span class="mx-2 text-slate-300">|</span>
+        <span class="uppercase tracking-wider text-[11px] font-semibold">Tocantins • Palmas</span>
+      </p>
+    </div>
+
+    <!-- Barra de navegação -->
+    <nav class="border-t border-slate-200 border-b-2 border-b-navy bg-white">
+      <div class="max-w-6xl mx-auto px-4 h-12 flex items-center justify-between gap-4 relative">
+        <button id="mobile-menu-btn" type="button" class="md:hidden text-navy p-1" aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <ul class="hidden md:flex items-center gap-6 text-sm">
+          <li><a href="#ultimas" onclick="filterByCategory('Executivo')" class="font-semibold text-slate-700 hover:text-navy transition">Executivo</a></li>
+          <li><a href="#ultimas" onclick="filterByCategory('Legislativo')" class="font-semibold text-slate-700 hover:text-navy transition">Legislativo</a></li>
+          <li><a href="#ultimas" onclick="filterByCategory('Judiciário')" class="font-semibold text-slate-700 hover:text-navy transition">Judiciário</a></li>
+          <li><a href="#ultimas" onclick="filterByCategory('Todas')" class="font-semibold text-slate-700 hover:text-navy transition">Destaques</a></li>
+          <li><a href="#cidades" class="font-semibold text-slate-700 hover:text-navy transition">Cidades</a></li>
+          <li><a href="#opiniao" class="font-semibold text-slate-700 hover:text-navy transition">Opinião</a></li>
+          <li><a href="#footer" onclick="showToast('Contato: redacao@trespoderes.com.br')" class="font-semibold text-slate-700 hover:text-navy transition">Contato</a></li>
+          <li><a href="#footer" onclick="showToast('Expediente disponível no rodapé.')" class="font-semibold text-slate-700 hover:text-navy transition">Expediente</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <input id="search-input" type="search" placeholder="Buscar notícia..." class="w-36 sm:w-48 px-3 py-1.5 text-xs sm:text-sm rounded-full border border-slate-300 focus:outline-none focus:border-navy" />
+          <button type="button" onclick="runSearch()" class="p-1.5 rounded-full bg-slate-100 text-navy hover:bg-slate-200 transition" aria-label="Buscar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4">
+        <ul class="grid grid-cols-2 gap-3 text-sm">
+          <li><a href="#ultimas" onclick="closeMobileMenu(); filterByCategory('Executivo')" class="font-semibold text-slate-700 hover:text-navy">Executivo</a></li>
+          <li><a href="#ultimas" onclick="closeMobileMenu(); filterByCategory('Legislativo')" class="font-semibold text-slate-700 hover:text-navy">Legislativo</a></li>
+          <li><a href="#ultimas" onclick="closeMobileMenu(); filterByCategory('Judiciário')" class="font-semibold text-slate-700 hover:text-navy">Judiciário</a></li>
+          <li><a href="#ultimas" onclick="closeMobileMenu(); filterByCategory('Todas')" class="font-semibold text-slate-700 hover:text-navy">Destaques</a></li>
+          <li><a href="#cidades" onclick="closeMobileMenu()" class="font-semibold text-slate-700 hover:text-navy">Cidades</a></li>
+          <li><a href="#opiniao" onclick="closeMobileMenu()" class="font-semibold text-slate-700 hover:text-navy">Opinião</a></li>
+          <li><a href="#footer" onclick="closeMobileMenu(); showToast('Contato: redacao@trespoderes.com.br')" class="font-semibold text-slate-700 hover:text-navy">Contato</a></li>
+          <li><a href="#footer" onclick="closeMobileMenu(); showToast('Expediente disponível no rodapé.')" class="font-semibold text-slate-700 hover:text-navy">Expediente</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Super Banner (fora do cabeçalho fixo — rola normalmente com a página) -->
+  <div class="max-w-6xl mx-auto px-4 mt-5">
+    <div class="bg-white border border-dashed border-slate-300 rounded-xl p-5 text-center text-slate-500">
+      <span class="block text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1">Publicidade • 970×90 / 320×100</span>
+      <p class="text-xs sm:text-sm">Espaço disponível para patrocinadores em Palmas e Tocantins</p>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Manchete Principal + Últimas Notícias -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Manchete Principal -->
+      <article onclick="openArticle('manchete-1')" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden cursor-pointer group hover:shadow-md transition">
+        <div class="relative aspect-video bg-navy flex items-center justify-center p-6 text-white">
+          <span class="absolute top-4 left-4 bg-white/15 backdrop-blur px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider">Executivo</span>
+          <p class="font-medium text-sm sm:text-base opacity-90">Palácio Araguaia • Palmas, TO</p>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h1 class="font-serif font-bold text-2xl sm:text-4xl text-navy leading-tight group-hover:text-navyLight transition">
+            “Anúncio obras para ligar Palmas ao interior do Estado”, afirma governador do Tocantins
+          </h1>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Investimentos previstos para o próximo biênio priorizam duplicação de trechos rodoviários, modernização da rede hospitalar regional e ampliação da infraestrutura logística na capital.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-500">
+            Por <strong class="text-navy">Redação Três Poderes</strong> • <span id="headline-date"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Últimas Notícias (sem Tempo Real, sem horários, com miniaturas) -->
+      <aside id="ultimas" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="border-b-2 border-navy pb-2 mb-3 flex items-center justify-between">
+          <h2 class="font-serif font-bold text-2xl text-navy">Últimas Notícias</h2>
+          <button id="clear-filter-btn" type="button" onclick="filterByCategory('Todas')" class="hidden text-xs font-semibold text-gold hover:underline">Ver todas</button>
+        </div>
+        <div id="latest-list" class="divide-y divide-slate-100"></div>
+      </aside>
+    </section>
+
+    <!-- Billboard -->
+    <div class="my-8 bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-slate-500">
+      <span class="block text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1">Publicidade • Billboard</span>
+      <p class="text-sm">Espaço publicitário em destaque para marcas do Tocantins</p>
+    </div>
+
+    <!-- Seção Cidades -->
+    <section id="cidades" class="mt-10">
+      <div class="border-b-2 border-navy pb-2 mb-5">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Cidades</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article onclick="openArticle('cid-1')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:shadow-md transition">
+          <div class="aspect-video bg-blue-900 text-white flex items-center justify-center p-4 text-sm font-medium">Palmas • Orla da Graciosa</div>
+          <div class="p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Palmas</span>
+            <h3 class="font-serif font-bold text-lg text-navy mt-1 leading-snug">Parque urbano e áreas de lazer da capital recebem novo projeto de iluminação em LED</h3>
+          </div>
+        </article>
+        <article onclick="openArticle('cid-2')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:shadow-md transition">
+          <div class="aspect-video bg-teal-800 text-white flex items-center justify-center p-4 text-sm font-medium">Araguaína • Norte do TO</div>
+          <div class="p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Cidades</span>
+            <h3 class="font-serif font-bold text-lg text-navy mt-1 leading-snug">Feira de negócios em Araguaína supera expectativa de público e movimenta comércio regional</h3>
+          </div>
+        </article>
+        <article onclick="openArticle('cid-3')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:shadow-md transition">
+          <div class="aspect-video bg-slate-800 text-white flex items-center justify-center p-4 text-sm font-medium">Gurupi • Sul do TO</div>
+          <div class="p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Cidades</span>
+            <h3 class="font-serif font-bold text-lg text-navy mt-1 leading-snug">Novo corredor logístico facilita escoamento da produção agrícola no sul do Tocantins</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção Opinião e Análise -->
+    <section id="opiniao" class="mt-12">
+      <div class="border-b-2 border-navy pb-2 mb-5">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Opinião e Análise</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article onclick="openArticle('op-1')" class="bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-navy text-white font-bold flex items-center justify-center shrink-0">HM</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Henrique Matos</p>
+              <p class="text-xs text-slate-500">Análise Política e Bastidores</p>
+            </div>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-navy leading-snug">Os novos equilíbrios na Praça dos Girassóis para a pauta de 2027</h3>
+          <p class="mt-3 text-xs font-semibold text-gold">Ler artigo completo →</p>
+        </article>
+
+        <article onclick="openArticle('op-2')" class="bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-gold text-white font-bold flex items-center justify-center shrink-0">CR</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Camila Ribeiro</p>
+              <p class="text-xs text-slate-500">Direito Público e Justiça</p>
+            </div>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-navy leading-snug">Por que a transparência digital nos municípios é um caminho sem volta</h3>
+          <p class="mt-3 text-xs font-semibold text-gold">Ler artigo completo →</p>
+        </article>
+
+        <article onclick="openArticle('op-3')" class="bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-slate-700 text-white font-bold flex items-center justify-center shrink-0">RS</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Ricardo Sousa</p>
+              <p class="text-xs text-slate-500">Economia e Agronegócio</p>
+            </div>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-navy leading-snug">Logística e energia limpa: o papel estratégico do Tocantins no Centro-Norte</h3>
+          <p class="mt-3 text-xs font-semibold text-gold">Ler artigo completo →</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="footer" class="bg-navy text-slate-300 mt-14 py-10">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="font-serif font-bold text-xl text-white mb-2">TRÊS PODERES</h3>
+        <p><em class="text-gold">O equilíbrio da notícia.</em> Jornalismo independente em Palmas e Tocantins — sem lados, só fatos.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-2">Contato</h4>
+        <p>redacao@trespoderes.com.br<br />Palmas — Tocantins</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-2">Expediente</h4>
+        <p>Editorias: Executivo, Legislativo, Judiciário, Destaques, Cidades e Opinião.</p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 mt-8 pt-4 border-t border-white/10 text-center text-xs text-slate-400">
+      ©️ 2026 Portal Três Poderes — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Modal de Leitura -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-start justify-center overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-2xl w-full my-4 sm:my-8 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
+        <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-gold"></span>
+        <div class="flex items-center gap-2">
+          <!-- Dropdown Compartilhar -->
+          <div class="relative" id="share-dropdown-wrapper">
+            <button type="button" onclick="toggleShareMenu(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-navy text-xs font-semibold transition">
+              Compartilhar ▾
+            </button>
+            <div id="share-menu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-20">
+              <a id="share-wa" href="#" target="_blank" rel="noopener" onclick="closeShareMenu()" class="block px-4 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50 border-b border-slate-100">WhatsApp</a>
+              <button type="button" onclick="copyShareLink('Link copiado! Cole no Instagram.'); closeShareMenu();" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50 border-b border-slate-100">Instagram</button>
+              <button type="button" onclick="copyShareLink('Link copiado! Cole no TikTok.'); closeShareMenu();" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50 border-b border-slate-100">TikTok</button>
+              <a id="share-x" href="#" target="_blank" rel="noopener" onclick="closeShareMenu()" class="block px-4 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50">X (antigo Twitter)</a>
+            </div>
+          </div>
+          <button type="button" onclick="closeArticle()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <h2 id="modal-title" class="font-serif font-bold text-2xl sm:text-3xl text-navy leading-tight"></h2>
+        <p id="modal-lead" class="mt-3 text-slate-600 text-sm sm:text-base"></p>
+        <div class="mt-4 pb-4 border-b border-slate-100 text-xs sm:text-sm text-slate-500">
+          <strong id="modal-author" class="text-navy"></strong> • <span id="modal-date"></span>
+        </div>
+
+        <div id="modal-banner" class="my-5 aspect-video rounded-xl bg-navy text-white flex items-center justify-center text-sm font-medium p-4"></div>
+
+        <div id="modal-body" class="space-y-4 text-slate-800 text-base leading-relaxed"></div>
+
+        <!-- Card Sobre o autor (exibido quando houver minicurrículo) -->
+        <div id="modal-author-box" class="hidden mt-8 p-5 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-4">
+          <div id="modal-author-avatar" class="w-12 h-12 rounded-full bg-navy text-white font-bold flex items-center justify-center shrink-0"></div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Sobre o autor</span>
+            <h4 id="modal-author-name" class="font-bold text-navy text-sm mt-0.5"></h4>
+            <p id="modal-author-bio" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-[60]"></div>
+
+  <script>
+    function getFormattedDate() {
+      const now = new Date();
+      const weekday = now.toLocaleDateString('pt-BR', { weekday: 'long' });
+      const day = now.getDate();
+      const month = now.toLocaleDateString('pt-BR', { month: 'long' });
+      const year = now.getFullYear();
+      const capWeekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+      return `${capWeekday}, ${day} de ${month} de ${year}`;
+    }
+
+    function getShortDate() {
+      const now = new Date();
+      const day = now.getDate();
+      const month = now.toLocaleDateString('pt-BR', { month: 'long' });
+      const year = now.getFullYear();
+      return `${day} de ${month} de ${year}`;
+    }
+
+    const todayFull = getFormattedDate();
+    const todayShort = getShortDate();
+    document.getElementById('current-date').textContent = todayFull;
+    document.getElementById('headline-date').textContent = todayShort;
+
+    const articles = {
+      'manchete-1': {
+        category: 'Executivo',
+        title: '“Anúncio obras para ligar Palmas ao interior do Estado”, afirma governador do Tocantins',
+        lead: 'Investimentos previstos para o próximo biênio priorizam duplicação de trechos rodoviários, modernização da rede hospitalar regional e ampliação da infraestrutura logística na capital.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Palácio Araguaia • Palmas, TO',
+        bannerColor: 'bg-navy',
+        paragraphs: [
+          'O governo estadual apresentou nesta semana o cronograma inicial de obras estruturantes voltadas à integração entre Palmas e os principais polos regionais do Tocantins.',
+          'Segundo a equipe técnica, as frentes de trabalho contemplam recuperação e duplicação de trechos estratégicos, além da modernização de unidades de saúde no interior.',
+          {
+            type: 'quote',
+            text: 'Nosso objetivo é garantir que o desenvolvimento chegue a todas as regiões do Tocantins, com infraestrutura moderna, segurança jurídica e responsabilidade fiscal.',
+            author: 'Governador do Tocantins'
+          },
+          'Os editais de licitação serão publicados ao longo dos próximos meses, com acompanhamento em tempo real pelo portal da transparência estadual.'
+        ]
+      },
+      'lat-1': {
+        category: 'Palmas',
+        title: 'Prefeitura divulga calendário de recadastramento e novidades no transporte coletivo da capital',
+        lead: 'Novas linhas e ajustes de horários passam a valer já no início do próximo mês.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Transporte Coletivo • Palmas',
+        bannerColor: 'bg-blue-900',
+        thumbColor: 'bg-blue-900',
+        paragraphs: ['A Prefeitura de Palmas divulgou o novo cronograma de atendimento para usuários do transporte coletivo urbano.']
+      },
+      'lat-2': {
+        category: 'Executivo',
+        title: 'Secretaria de Fazenda atualiza projeção de arrecadação com destaque para o agronegócio',
+        lead: 'Desempenho das exportações e serviços impulsionou a receita estadual no trimestre.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Fazenda Estadual • Tocantins',
+        bannerColor: 'bg-navyLight',
+        thumbColor: 'bg-slate-800',
+        paragraphs: ['A atualização trimestral aponta crescimento consistente na arrecadação, impulsionado pelo setor produtivo.']
+      },
+      'lat-3': {
+        category: 'Legislativo',
+        title: 'Câmara de Palmas aprova criação de comissão especial para acompanhar drenagem urbana',
+        lead: 'Colegiado fará vistorias técnicas em pontos críticos antes do próximo período chuvoso.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Câmara Municipal • Palmas',
+        bannerColor: 'bg-emerald-900',
+        thumbColor: 'bg-emerald-900',
+        paragraphs: ['Os vereadores aprovaram por unanimidade a instalação da comissão que acompanhará as obras de drenagem na capital.']
+      },
+      'lat-4': {
+        category: 'Judiciário',
+        title: 'MP-TO emite recomendação para reforço na transparência de contratos municipais',
+        lead: 'Órgão orienta prefeituras a atualizarem portais de dados abertos com agilidade.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Ministério Público • TO',
+        bannerColor: 'bg-amber-900',
+        thumbColor: 'bg-amber-900',
+        paragraphs: ['A recomendação reforça a obrigatoriedade de publicação integral de editais, aditivos e execuções orçamentárias.']
+      },
+      'lat-5': {
+        category: 'Cidades',
+        title: 'Feira de negócios em Araguaína supera expectativa de público e movimenta comércio regional',
+        lead: 'Evento reuniu empreendedores, produtores rurais e instituições financeiras do norte do Estado.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Araguaína • Norte do TO',
+        bannerColor: 'bg-teal-800',
+        thumbColor: 'bg-teal-800',
+        paragraphs: ['A programação contou com rodadas de negócios, palestras técnicas e exposição de máquinas e serviços.']
+      },
+      'cid-1': {
+        category: 'Palmas',
+        title: 'Parque urbano e áreas de lazer da capital recebem novo projeto de iluminação em LED',
+        lead: 'Substituição busca ampliar a segurança e reduzir o consumo de energia elétrica.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Palmas • Orla da Graciosa',
+        bannerColor: 'bg-blue-900',
+        paragraphs: ['O projeto contempla pistas de caminhada, quadras esportivas e áreas de convivência em Palmas.']
+      },
+      'cid-2': {
+        category: 'Cidades',
+        title: 'Feira de negócios em Araguaína supera expectativa de público e movimenta comércio regional',
+        lead: 'Evento fortalece a economia local e gera novas oportunidades de parceria.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Araguaína • Norte do TO',
+        bannerColor: 'bg-teal-800',
+        paragraphs: ['Expositores celebraram o volume de contratos fechados durante os três dias de feira.']
+      },
+      'cid-3': {
+        category: 'Cidades',
+        title: 'Novo corredor logístico facilita escoamento da produção agrícola no sul do Tocantins',
+        lead: 'Trecho pavimentado reduz o tempo de viagem entre fazendas e rodovias federais.',
+        author: 'Por Redação Três Poderes',
+        date: todayShort,
+        bannerText: 'Gurupi • Sul do TO',
+        bannerColor: 'bg-slate-800',
+        paragraphs: ['Produtores da região destacam o ganho de competitividade com a redução de custos de frete.']
+      },
+      'op-1': {
+        category: 'Opinião e Análise',
+        title: 'Os novos equilíbrios na Praça dos Girassóis para a pauta de 2027',
+        lead: 'Como Executivo, Legislativo e Judiciário constroem agendas convergentes em ano decisivo.',
+        author: 'Por Henrique Matos',
+        date: todayShort,
+        bannerText: 'Análise Política • Henrique Matos',
+        bannerColor: 'bg-navy',
+        authorInitials: 'HM',
+        authorName: 'Henrique Matos',
+        authorBio: 'Jornalista político com mais de 12 anos de cobertura dos bastidores do poder em Palmas e Brasília. Especialista em instituições públicas e análise orçamentária.',
+        paragraphs: ['Quem acompanha de perto o cotidiano institucional de Palmas percebe que o próximo ciclo político exigirá diálogo técnico e capacidade de articulação.']
+      },
+      'op-2': {
+        category: 'Opinião e Análise',
+        title: 'Por que a transparência digital nos municípios é um caminho sem volta',
+        lead: 'Dados abertos aproximam o cidadão da gestão pública e reduzem o espaço para ineficiências.',
+        author: 'Por Camila Ribeiro',
+        date: todayShort,
+        bannerText: 'Direito Público • Camila Ribeiro',
+        bannerColor: 'bg-amber-800',
+        authorInitials: 'CR',
+        authorName: 'Camila Ribeiro',
+        authorBio: 'Advogada, mestre em Direito Público e pesquisadora em governança digital e controle social na administração pública.',
+        paragraphs: ['A modernização dos portais municipais não é apenas uma exigência legal, mas um instrumento essencial de confiança entre governo e sociedade.']
+      },
+      'op-3': {
+        category: 'Opinião e Análise',
+        title: 'Logística e energia limpa: o papel estratégico do Tocantins no Centro-Norte',
+        lead: 'Posição geográfica privilegiada abre janela histórica para novos investimentos.',
+        author: 'Por Ricardo Sousa',
+        date: todayShort,
+        bannerText: 'Economia • Ricardo Sousa',
+        bannerColor: 'bg-slate-800',
+        authorInitials: 'RS',
+        authorName: 'Ricardo Sousa',
+        authorBio: 'Economista e consultor em infraestrutura e agronegócio, com foco no desenvolvimento regional da região Norte e Centro-Oeste.',
+        paragraphs: ['A combinação de ferrovias, rodovias e potencial solar coloca o Tocantins no centro das rotas de crescimento da próxima década.']
+      }
+    };
+
+    const latestIds = ['lat-1', 'lat-2', 'lat-3', 'lat-4', 'lat-5'];
+
+    function renderLatest(filterCat = 'Todas', searchTerm = '') {
+      const container = document.getElementById('latest-list');
+      const clearBtn = document.getElementById('clear-filter-btn');
+      clearBtn.classList.toggle('hidden', filterCat === 'Todas' && !searchTerm);
+
+      const items = latestIds
+        .map(id => ({ id, ...articles[id] }))
+        .filter(item => filterCat === 'Todas' || item.category === filterCat)
+        .filter(item => !searchTerm || item.title.toLowerCase().includes(searchTerm.toLowerCase()));
+
+      if (items.length === 0) {
+        container.innerHTML = '<p class="py-6 text-sm text-slate-500 text-center">Nenhuma notícia encontrada para este filtro.</p>';
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <article onclick="openArticle('${item.id}')" class="py-3.5 flex items-start gap-3 cursor-pointer group">
+          <div class="w-20 h-16 sm:w-24 sm:h-[72px] rounded-lg ${item.thumbColor} shrink-0 flex items-center justify-center text-[10px] font-bold text-white/90 uppercase tracking-wide">
+            ${item.category.slice(0, 3)}
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">${item.category}</span>
+            <h3 class="text-sm font-bold text-navy leading-snug mt-0.5 group-hover:text-navyLight transition">${item.title}</h3>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterByCategory(cat) {
+      renderLatest(cat, '');
+    }
+
+    function runSearch() {
+      const term = document.getElementById('search-input').value.trim();
+      renderLatest('Todas', term);
+      document.getElementById('ultimas').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') runSearch();
+    });
+
+    function openArticle(id) {
+      const art = articles[id];
+      if (!art) return;
+
+      document.getElementById('modal-category').textContent = art.category;
+      document.getElementById('modal-title').textContent = art.title;
+      document.getElementById('modal-lead').textContent = art.lead || '';
+      document.getElementById('modal-author').textContent = art.author;
+      document.getElementById('modal-date').textContent = art.date;
+
+      const banner = document.getElementById('modal-banner');
+      banner.className = `my-5 aspect-video rounded-xl text-white flex items-center justify-center text-sm font-medium p-4 ${art.bannerColor}`;
+      banner.textContent = art.bannerText;
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = art.paragraphs.map(p => {
+        if (typeof p === 'object' && p.type === 'quote') {
+          return `
+            <blockquote class="pull-quote">
+              <p class="text-lg sm:text-xl leading-snug">“${p.text}”</p>
+              ${p.author ? `<footer class="mt-2 font-sans not-italic text-xs font-bold text-gold">— ${p.author}</footer>` : ''}
+            </blockquote>
+          `;
+        }
+        return `<p>${p}</p>`;
+      }).join('');
+
+      const authorBox = document.getElementById('modal-author-box');
+      if (art.authorBio) {
+        document.getElementById('modal-author-avatar').textContent = art.authorInitials || 'TP';
+        document.getElementById('modal-author-name').textContent = art.authorName;
+        document.getElementById('modal-author-bio').textContent = art.authorBio;
+        authorBox.classList.remove('hidden');
+      } else {
+        authorBox.classList.add('hidden');
+      }
+
+      const encodedUrl = encodeURIComponent(window.location.href);
+      const encodedTitle = encodeURIComponent(art.title);
+      document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
+      document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+
+      document.getElementById('article-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeArticle() {
+      document.getElementById('article-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      closeShareMenu();
+    }
+
+    function toggleShareMenu(e) {
+      e.stopPropagation();
+      document.getElementById('share-menu').classList.toggle('hidden');
+    }
+
+    function closeShareMenu() {
+      document.getElementById('share-menu').classList.add('hidden');
+    }
+
+    function copyShareLink(msg) {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+      showToast(msg);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    document.addEventListener('click', e => {
+      const wrapper = document.getElementById('share-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) closeShareMenu();
+      if (e.target.id === 'article-modal') closeArticle();
+    });
+
+    renderLatest();
+  </script>
+</body>
+</html>
